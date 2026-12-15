@@ -137,7 +137,7 @@ The notebook automatically clones the RAGTruth repository, parses the source con
 ## 📜 Acknowledgements & References
 
 - **Dataset**: [RAGTruth Benchmark](https://github.com/ParticleMedia/RAGTruth) for ground-truth hallucination annotations.
-- **Models**: Hugging Face community for pre-trained weights (`BAAI/bge-base-en-v1.5`, `BAAI/bge-reranker-large`, `MoritzLaurez/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`, and `microsoft/Phi-3-mini-4k-instruct`).
+- **Models**: Hugging Face community for pre-trained weights (`BAAI/bge-base-en-v1.5`, `BAAI/bge-reranker-large`, `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`, and `microsoft/Phi-3-mini-4k-instruct`).
 
 ---
 

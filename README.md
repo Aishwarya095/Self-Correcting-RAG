@@ -55,46 +55,45 @@ flowchart TD
 
 ## 🧪 Evaluation Protocol
 
-- Data: the official RAGTruth train/test split, balanced by label: 300 training samples (150 hallucinated, 150 grounded) and 200 test samples (100 and 100). A response is labelled hallucinated if it has at least one annotated hallucination span.
-- A validation fold is held out from the training set, grouped by source document so related responses never cross the split. It is used to choose between the logistic regression and the composite detector (by F1).
-- The scaler and classifiers are fit on training samples only.
+- Data: the official RAGTruth train/test split, balanced by label: 238 training samples (116 hallucinated, 122 grounded), 62 validation samples (34 and 28) and 200 test samples (100 and 100). A response is labelled hallucinated if it has at least one annotated hallucination span.
+- The validation split is grouped by source document, so related responses never cross the split. It is used to choose between the logistic regression and the composite detector (by F1); logistic regression was selected.
+- The scaler and classifiers are fit on training samples only, and the test set is evaluated once.
 
 ---
 
 ## 📊 Experimental Results
 
-Evaluated on the balanced 200-sample RAGTruth test set (100 hallucinated, 100 grounded).
+Evaluated on the balanced 200-sample RAGTruth test set (100 hallucinated, 100 grounded), run on a Tesla T4 GPU.
 
 | Metric | Score | Performance Bar |
 |---|---|---|
-| **Accuracy** | **0.6400** | `███████████████████░░░░░░░░░░░` |
-| **Precision** | **0.6014** | `██████████████████░░░░░░░░░░░░` |
-| **Recall** | **0.8300** | `████████████████████████░░░░░░` |
-| **F1-Score** | **0.6975** | `████████████████████░░░░░░░░░░` |
-| **ROC-AUC** | **0.5692** | `█████████████████░░░░░░░░░░░░░` |
+| **Accuracy** | **0.6350** | `███████████████████░░░░░░░░░░░` |
+| **Precision** | **0.6063** | `██████████████████░░░░░░░░░░░░` |
+| **Recall** | **0.7700** | `███████████████████████░░░░░░░` |
+| **F1-Score** | **0.6784** | `████████████████████░░░░░░░░░░` |
+| **ROC-AUC** | **0.6106** | `██████████████████░░░░░░░░░░░░` |
 
 ### Comparison with baselines
 
-| Method | Accuracy | F1-Score |
-|---|---|---|
-| Baseline RAG | 49.3% | 0.493 |
-| RAG + detection | 50.0% | 0.500 |
-| Composite score only | 50.0% | 0.1803 |
-| **Proposed logistic-regression framework** | **64.0%** | **0.6975** |
+Baselines as reported in the accompanying paper:
 
-The proposed framework improves accuracy by about 15 points over baseline RAG.
+| Method | Accuracy |
+|---|---|
+| Baseline RAG | 49.3% |
+| RAG + detection | 50.0% |
+| **Proposed logistic-regression framework** | **63.5%** |
+
+The proposed framework improves accuracy by about 14 points over baseline RAG.
 
 ### Per-task scores
 
 | Task Type | Samples ($N$) | Accuracy | Precision | Recall | F1-Score |
 |---|---|---|---|---|---|
-| **Data2txt** | 83 | **0.675** | **0.688** | **0.965** | **0.803** |
-| **QA** | 53 | **0.679** | 0.440 | **0.786** | 0.564 |
-| **Summary** | 64 | 0.562 | 0.515 | 0.586 | 0.548 |
+| **Data2txt** | 83 | 0.614 | **0.671** | **0.860** | **0.754** |
+| **QA** | 53 | **0.698** | 0.450 | 0.643 | 0.529 |
+| **Summary** | 64 | 0.609 | 0.559 | 0.655 | 0.603 |
 
-> **Correction Verification**: 100% (2/2) of samples that triggered the conservative correction threshold demonstrated verifiable improvements in composite grounding scores post-rewrite.
-
-> **Note**: These figures were produced with an earlier version of the notebook, in which the final method was chosen using the test split. The current notebook chooses it on a held-out validation split and evaluates the test split once.
+> **Correction Verification**: 3 of the 200 test samples triggered the conservative correction threshold, and all 3 showed improved scores after the rewrite.
 
 ---
 
@@ -138,7 +137,7 @@ The notebook automatically clones the RAGTruth repository, parses the source con
 ## 📜 Acknowledgements & References
 
 - **Dataset**: [RAGTruth Benchmark](https://github.com/ParticleMedia/RAGTruth) for ground-truth hallucination annotations.
-- **Models**: Hugging Face community for pre-trained weights (`BAAI/bge-base-en-v1.5`, `BAAI/bge-reranker-large`, `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`, and `microsoft/Phi-3-mini-4k-instruct`).
+- **Models**: Hugging Face community for pre-trained weights (`BAAI/bge-base-en-v1.5`, `BAAI/bge-reranker-large`, `MoritzLaurez/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`, and `microsoft/Phi-3-mini-4k-instruct`).
 
 ---
 
